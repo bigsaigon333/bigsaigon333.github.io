@@ -22,8 +22,15 @@ updates:
     groups:
       npm-minor-patch:
         update-types: [minor, patch]
-    # 주 버전은 그룹에 넣지 않아 패키지마다 PR 하나씩 나온다. tools/astro-check 의 typescript 는 6.0.3 에 고정돼 있어
-    # (루트의 TypeScript 7 옆에서 쓰려고) 7 로 올리는 PR 은 CI 가 걸러 낸다.
+    # 주 버전은 그룹에 넣지 않아 패키지마다 PR 하나씩 나온다. 다만 typescript 의 주 버전 갱신은 받지 않는다:
+    # tools/astro-check 의 typescript 는 6.0.3 에 고정돼 있고(루트의 TypeScript 7 옆에서 astro check 를 돌리려고),
+    # 7 로 올리면 astro check 가 실행되지 않아 CI 가 실패한다. ignore 는 이 항목 전체에 걸쳐 디렉터리별로 나뉘지
+    # 않으므로 디렉터리를 쪼개는 대신 typescript 의 주 버전 갱신만 막는다. 루트의 TypeScript 7.x 마이너·패치
+    # 갱신은 그대로 받는다.
+    ignore:
+      - dependency-name: typescript
+        update-types:
+          - version-update:semver-major
 
   - package-ecosystem: github-actions
     directory: /
